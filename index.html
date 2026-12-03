@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFT CASES</title>
+<style>
+* { box-sizing: border-box; }
+:root {
+  --bg: #0d0e10;
+  --panel: #17191d;
+  --line: #292c32;
+  --lime: #c8f542;
+  --ton: #0098ea;
+  --text: #f4f5f6;
+  --muted: #92969f;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+button, input, textarea, select { font: inherit; }
+button {
+  background: var(--lime);
+  color: #111;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 17px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .15s;
+}
+button:hover { filter: brightness(.92); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.secondary, .small {
+  background: #292d33;
+  color: white;
+}
+button.ton-btn {
+  background: var(--ton);
+  color: #fff;
+}
+button.sell-btn {
+  background: #223523;
+  color: var(--lime);
+  border: 1px solid rgba(200, 245, 66, 0.35);
+}
+button.danger { background: #54272a; color: #ffb4b4; }
+.small { padding: 8px 11px; font-size: 12px; }
+
+header {
+  height: 72px;
+  border-bottom: 1px solid var(--line);
+  padding: 0 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-size: 22px;
+  font-weight: 1000;
+  letter-spacing: 2px;
+  user-select: none;
+  cursor: default;
+}
+.logo span { color: var(--lime); }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+#userbar { display: flex; gap: 10px; align-items: center; }
+#username {
+  cursor: pointer;
+  border-bottom: 1px dashed rgba(255,255,255,0.25);
+  padding-bottom: 1px;
+}
+#username:hover { color: var(--lime); border-color: var(--lime); }
+#balance { color: var(--lime); font-size: 15px; }
+
+main { width: min(1200px, 92%); margin: 35px auto; }
+.hidden { display: none !important; }
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  background: #101215;
+  color: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  margin-bottom: 10px;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--lime); }
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+h1 { font-size: 30px; margin: 0 0 8px; }
+h2 { font-size: 21px; margin-top: 0; }
+p { color: var(--muted); }
+
+.promo-box {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+}
+.promo-box input {
+  flex: 1;
+  min-width: 210px;
+  margin: 0;
+  text-transform: uppercase;
+}
+.promo-box button {
+  margin: 0;
+  white-space: nowrap;
+}
+.promo-status {
+  width: 100%;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.promo-active-tag {
+  display: inline-block;
+  background: rgba(200, 245, 66, 0.14);
+  color: var(--lime);
+  border: 1px solid rgba(200, 245, 66, 0.35);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.old-price {
+  color: var(--muted);
+  text-decoration: line-through;
+  font-size: 13px;
+  margin-right: 6px;
+}
+
+.cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+.case-card {
+  padding: 15px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-align: center;
+  transition: .2s;
+}
+.case-card:hover { transform: translateY(-4px); border-color: var(--lime); }
+.case-image {
+  height: 175px;
+  background: #22252a;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.case-image img, .nft-card img, .win-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.case-card h3 { margin: 16px 0 5px; }
+.case-card p { color: var(--lime); font-weight: bold; }
+.case-card button { width: 100%; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 22px;
+}
+
+.history-row, .admin-row, .user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.history-row:last-child, .admin-row:last-child, .user-row:last-child { border: 0; }
+.history-row small, small { color: var(--muted); }
+
+.modal-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  background: rgba(8, 9, 11, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-box {
+  width: min(420px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px;
+  position: relative;
+}
+.modal-box h2 { margin-bottom: 8px; }
+.quick-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.quick-amounts button {
+  padding: 9px 5px;
+  font-size: 13px;
+}
+.wallet-box {
+  background: #101215;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  word-break: break-all;
+  margin: 12px 0;
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+.modal-actions button { flex: 1; }
+
+.opening {
+  position: fixed;
+  z-index: 15;
+  inset: 0;
+  background: #08090bf2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 20px;
+}
+.opening-title { color: var(--lime); letter-spacing: 4px; font-weight: 900; }
+.win-image {
+  width: 220px;
+  height: 220px;
+  margin: 25px auto;
+  background: var(--panel);
+  border-radius: 18px;
+  overflow: hidden;
+  animation: win .6s ease;
+}
+@keyframes win {
+  from { transform: scale(.4) rotate(-10deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+.nft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.nft-card {
+  background: #101215;
+  padding: 10px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.nft-card img { height: 130px; border-radius: 8px; }
+.nft-card b, .nft-card small { display: block; margin-top: 8px; }
+.nft-card .sell-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px 8px;
+  font-size: 12px;
+}
+.nft-card .withdraw-btn {
+  width: 100%;
+  margin-top: 7px;
+  padding: 10px 8px;
+  font-size: 12px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.admin-grid .panel { margin-top: 0; }
+.admin-grid button { width: 100%; margin: 7px 0; }
+.admin-row button { width: auto; }
+.chance-row {
+  display: grid;
+  grid-template-columns: 1fr 110px 35px;
+  gap: 7px;
+}
+.chance-row input, .chance-row select { min-width: 0; }
+.user-row input { width: 110px; margin: 0; }
+.user-row button { width: auto; }
+.empty { text-align: center; padding: 35px; }
+
+.file-label {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 8px 0 6px;
+}
+input[type="file"] {
+  cursor: pointer;
+  padding: 9px;
+}
+.withdrawal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.withdrawal-row:last-child { border-bottom: 0; }
+.withdrawal-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.withdrawal-info img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #101215;
+}
+.withdrawal-info small {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.withdrawal-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.badge-pending { color: #facc15; font-weight: bold; }
+.badge-approved { color: var(--lime); font-weight: bold; }
+.badge-rejected { color: #f87171; font-weight: bold; }
+
+.withdraw-nft-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #101215;
+  padding: 10px;
+  border-radius: 12px;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+}
+.withdraw-nft-preview img {
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+@media(max-width:700px) {
+  header { padding: 0 4%; }
+  .header-actions { gap: 6px; }
+  #userbar { gap: 6px; font-size: 12px; }
+  #userbar .small { padding: 7px; }
+  #username { max-width: 80px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  main { margin: 22px auto; }
+  h1 { font-size: 23px; }
+  .section-head { align-items: flex-start; flex-wrap: wrap; }
+  .admin-grid { grid-template-columns: 1fr; }
+  .history-row, .user-row { flex-wrap: wrap; }
+  .withdrawal-row { align-items: flex-start; flex-direction: column; }
+  .withdrawal-actions { width: 100%; }
+  .withdrawal-actions button { flex: 1; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div id="siteLogo" class="logo">NFT<span>CASES</span></div>
+    <div class="header-actions">
+      <div id="userbar">
+        <span id="username" title="Нажмите, чтобы изменить ник">Игрок</span>
+        <b id="balance">0.000 TON</b>
+        <button class="ton-btn small" onclick="openDepositModal()">+ Пополнить</button>
+        <button id="logoutBtn" class="small hidden" onclick="logoutAdmin()">Выйти из админки</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="game">
+      <div class="section-head">
+        <div>
+          <h1>Выбери свой кейс</h1>
+          <p>Открывай кейсы и получай NFT</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="ton-btn" onclick="openDepositModal()">Пополнить баланс</button>
+          <button class="secondary" onclick="showInventory()">Мой инвентарь (<span id="invCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="promo-box">
+        <input id="promoInput" type="text" placeholder="Введите промокод для кейса">
+        <button type="button" onclick="applyPromoCode()">Применить промокод</button>
+        <button type="button" id="clearPromoBtn" class="secondary hidden" onclick="clearPromoCode()">Сбросить</button>
+        <div id="promoStatus" class="promo-status">
+          Есть промокод на конкретный кейс? Введите его, чтобы открыть кейс бесплатно или со скидкой.
+        </div>
+      </div>
+
+      <div id="cases" class="cases"></div>
+
+      <div id="opening" class="opening hidden">
+        <div class="opening-title">ТВОЙ ВЫИГРЫШ</div>
+        <div id="wincontent"></div>
+        <button onclick="closeWin()">Продолжить</button>
+      </div>
+
+      <div id="inventory" class="panel hidden">
+        <div class="section-head">
+          <h2>Мой инвентарь</h2>
+          <button class="small" onclick="hideInventory()">Закрыть</button>
+        </div>
+        <div id="inventoryitems" class="nft-grid"></div>
+      </div>
+
+      <div id="userDepositsPanel" class="panel hidden">
+        <h2>Мои заявки на пополнение</h2>
+        <div id="userdeposits"></div>
+      </div>
+
+      <div class="panel">
+        <h2>История открытий</h2>
+        <div id="history"></div>
+      </div>
+    </section>
+
+    <section id="admin" class="hidden">
+      <div class="section-head">
+        <div>
+          <h1>Админ-панель</h1>
+          <p>Управление NFT CASES</p>
+        </div>
+        <button class="secondary" onclick="backToGame()">На сайт</button>
+      </div>
+
+      <div class="panel" style="margin-top:0; margin-bottom:18px;">
+        <h2>Настройки приёма TON</h2>
+        <p>Кошелёк, на который будут переводиться средства при пополнении баланса и оплате комиссии за вывод:</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input id="adminWalletInput" style="flex:1; margin:0;" placeholder="UQ... или EQ...">
+          <button onclick="saveMerchantWallet()">Сохранить кошелёк</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:0; margin-bottom:18px;">
+        <h2>Промокоды к кейсам</h2>
+        <p>Создавайте промокоды и привязывайте каждый промокод к конкретному кейсу.</p>
+        <div class="admin-grid" style="margin-bottom:14px;">
+          <div>
+            <input id="promoCodeInput" type="text" placeholder="Код промокода (например, FREECASE)">
+            <select id="promoCaseSelect">
+              <option value="">Выберите кейс</option>
+            </select>
+          </div>
+          <div>
+            <select id="promoModeSelect" onchange="togglePromoDiscountField()">
+              <option value="free">Бесплатное открытие кейса (100% скидка)</option>
+              <option value="discount">Скидка на открытие кейса (%)</option>
+            </select>
+            <input id="promoDiscountInput" class="hidden" type="number" min="1" max="99" step="1" placeholder="Скидка в % (например, 50)">
+            <input id="promoMaxUsesInput" type="number" min="0" step="1" placeholder="Макс. активаций (0 = безлимит)" value="0">
+          </div>
+        </div>
+        <button onclick="createPromoCode()">Создать промокод</button>
+        <div id="promolist" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="panel" style="margin-top:0; margin-bottom:18px;">
+        <h2>Заявки на пополнение баланса</h2>
+        <p>Проверьте поступление средств на ваш TON-кошелёк по коду (Memo). Если деньги пришли — нажмите «Подтвердить».</p>
+        <div id="admindeposits">Заявок на пополнение пока нет</div>
+      </div>
+
+      <div class="admin-grid">
+        <div class="panel">
+          <h2>Создать NFT</h2>
+          <input id="nftname" placeholder="Название NFT">
+          <label class="file-label" for="nftimage">Фотография NFT</label>
+          <input id="nftimage" type="file" accept="image/*">
+          <input id="nftrarity" placeholder="Редкость: Common / Rare / Legendary">
+          <input id="nftprice" type="number" min="0" step="0.01" placeholder="Цена в TON">
+          <textarea id="nftdesc" placeholder="Описание"></textarea>
+          <button onclick="createNFT()">Создать NFT</button>
+          <div id="nftlist"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Создать кейс</h2>
+          <input id="casename" placeholder="Название кейса">
+          <label class="file-label" for="caseimage">Фотография кейса</label>
+          <input id="caseimage" type="file" accept="image/*">
+          <input id="caseprice" type="number" min="0" step="0.01" placeholder="Цена открытия TON">
+          <h3>NFT внутри кейса</h3>
+          <div id="caseitems"></div>
+          <button class="secondary" onclick="addCaseItem()">+ Добавить NFT и шанс</button>
+          <button onclick="createCase()">Сохранить кейс</button>
+          <div id="caselist"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Заявки на вывод NFT</h2>
+        <p>Проверьте оплату комиссии 0.25 TON по Memo-коду, после чего отправьте NFT в профиль пользователя.</p>
+        <div id="adminwithdrawals">Заявок пока нет</div>
+      </div>
+
+      <div class="panel">
+        <h2>Пользователи и баланс</h2>
+        <div id="users"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Последние открытия</h2>
+        <div id="adminhistory"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Модальное окно пополнения -->
+<div id="depositModal" class="modal-overlay hidden" onclick="if(event.target===this) closeDepositModal()">
+  <div class="modal-box">
+    <h2>Пополнение баланса TON</h2>
+    <p>Введите сумму в TON. После нажатия «Оплатить» откроется ваш TON-кошелёк с готовыми реквизитами.</p>
+
+    <div class="quick-amounts">
+      <button type="button" class="secondary" onclick="setDepositAmount(1)">1 TON</button>
+      <button type="button" class="secondary" onclick="setDepositAmount(5)">5 TON</button>
+      <button type="button" class="secondary" onclick="setDepositAmount(10)">10 TON</button>
+      <button type="button" class="secondary" onclick="setDepositAmount(25)">25 TON</button>
+    </div>
+
+    <input id="depositAmount" type="number" min="0.1" step="0.1" placeholder="Сумма в TON (например, 5)" value="5">
+
+    <div class="wallet-box">
+      <div><b>Кошелёк получателя:</b> <span id="displayMerchantWallet"></span></div>
+      <div style="margin-top:4px;"><b>Комментарий (Memo):</b> <span id="displayDepositMemo"></span></div>
+    </div>
+
+    <div id="depositStep1" class="modal-actions">
+      <button type="button" class="secondary" onclick="closeDepositModal()">Отмена</button>
+      <button type="button" class="ton-btn" onclick="payWithTon()">Оплатить в TON</button>
+    </div>
+
+    <div id="depositStep2" class="hidden" style="margin-top:14px;">
+      <p style="color:var(--lime); font-size:13px; margin-bottom:10px;">
+        Кошелёк открыт! Переведите указанную сумму с комментарием и нажмите кнопку ниже — заявка отправится администратору на проверку.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="secondary" onclick="payWithTon()">Открыть снова</button>
+        <button type="button" onclick="submitTonDepositRequest()">Я перевёл средства</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно вывода NFT с оплатой комиссии 0.25 TON -->
+<div id="withdrawModal" class="modal-overlay hidden" onclick="if(event.target===this) closeWithdrawModal()">
+  <div class="modal-box">
+    <h2>Вывод NFT в профиль</h2>
+    <p>Для отправки NFT необходимо оплатить комиссию сети: <b style="color:var(--lime);">0.25 TON</b>.</p>
+
+    <div id="withdrawNftPreview" class="withdraw-nft-preview"></div>
+
+    <input id="withdrawTgUsername" type="text" placeholder="Ваш Telegram Username (например, @username)">
+
+    <div class="wallet-box">
+      <div><b>Сумма комиссии:</b> <span style="color:var(--lime); font-weight:bold;">0.25 TON</span></div>
+      <div style="margin-top:4px;"><b>Кошелёк получателя:</b> <span id="displayWithdrawWallet"></span></div>
+      <div style="margin-top:4px;"><b>Комментарий (Memo):</b> <span id="displayWithdrawMemo"></span></div>
+    </div>
+
+    <div id="withdrawStep1" class="modal-actions">
+      <button type="button" class="secondary" onclick="closeWithdrawModal()">Отмена</button>
+      <button type="button" class="ton-btn" onclick="payWithdrawFee()">Оплатить 0.25 TON</button>
+    </div>
+
+    <div id="withdrawStep2" class="hidden" style="margin-top:14px;">
+      <p style="color:var(--lime); font-size:13px; margin-bottom:10px;">
+        Кошелёк открыт! Переведите <b>0.25 TON</b> с комментарием и нажмите кнопку ниже, чтобы отправить заявку на вывод NFT.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="secondary" onclick="payWithdrawFee()">Открыть снова</button>
+        <button type="button" onclick="submitWithdrawRequest()">Я оплатил комиссию</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const DEFAULT_MERCHANT_WALLET = "UQA_TZfEK4URmcI5_T-USI5fOqcSa7LC-HrNwgUaZ2O8zp_t";
+const WITHDRAW_FEE_TON = 0.25;
+const ADMIN_LOGIN = "admin";
+const ADMIN_PASS = "admin123";
+const STORAGE_KEY = "nft_cases_ready_v6";
+const ACCOUNT_ID_KEY = "nft_cases_permanent_account_id";
+
+function getOrCreatePermanentAccountId() {
+  let id = "";
+  try { id = localStorage.getItem(ACCOUNT_ID_KEY) || ""; } catch {}
+  if (!id && window.name && window.name.startsWith("NFTCASES_ID:")) {
+    id = window.name.replace("NFTCASES_ID:", "").trim();
+  }
+  if (!id) {
+    id = "acc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+  }
+  try { localStorage.setItem(ACCOUNT_ID_KEY, id); } catch {}
+  try { window.name = "NFTCASES_ID:" + id; } catch {}
+  return id;
+}
+
+const PERMANENT_ACCOUNT_ID = getOrCreatePermanentAccountId();
+
+function svgPlaceholder(title, bg1, bg2) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+    <rect width="400" height="400" fill="url(#g)"/>
+    <circle cx="200" cy="175" r="70" fill="rgba(255,255,255,0.12)"/>
+    <text x="200" y="315" font-family="Arial,sans-serif" font-weight="bold" font-size="26" fill="#ffffff" text-anchor="middle">${title}</text>
+  </svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+function createDefaultState() {
+  const suffix = PERMANENT_ACCOUNT_ID.slice(-4).toUpperCase();
+  return {
+    merchantWallet: DEFAULT_MERCHANT_WALLET,
+    isAdmin: false,
+    user: {
+      id: PERMANENT_ACCOUNT_ID,
+      login: "Player_" + suffix,
+      balance: 0.0,
+      inventory: [],
+      usedPromos: []
+    },
+    nfts: [
+      { id: 1, name: "Cyber Pepe", rarity: "Common", price: 1.5, description: "Базовый NFT", image: svgPlaceholder("CYBER PEPE", "#1e293b", "#0f172a") },
+      { id: 2, name: "Neon Skull", rarity: "Rare", price: 5.0, description: "Редкий череп", image: svgPlaceholder("NEON SKULL", "#3b0764", "#1e1b4b") },
+      { id: 3, name: "Golden Ton Diamond", rarity: "Legendary", price: 25.0, description: "Легендарный кристалл", image: svgPlaceholder("TON DIAMOND", "#854d0e", "#422006") }
+    ],
+    cases: [
+      {
+        id: 1,
+        name: "Starter TON Case",
+        price: 2.0,
+        image: svgPlaceholder("STARTER CASE", "#14532d", "#052e16"),
+        items: [
+          { nftId: 1, chance: 65 },
+          { nftId: 2, chance: 28 },
+          { nftId: 3, chance: 7 }
+        ]
+      },
+      {
+        id: 2,
+        name: "Whale Legend Case",
+        price: 8.0,
+        image: svgPlaceholder("WHALE CASE", "#0369a1", "#0c4a6e"),
+        items: [
+          { nftId: 1, chance: 20 },
+          { nftId: 2, chance: 50 },
+          { nftId: 3, chance: 30 }
+        ]
+      }
+    ],
+    promos: [],
+    deposits: [],
+    openings: [],
+    withdrawals: []
+  };
+}
+
+function loadState() {
+  const fallback = createDefaultState();
+  let raw = "";
+  try { raw = localStorage.getItem(STORAGE_KEY) || ""; } catch {}
+  if (!raw) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback)); } catch {}
+    return fallback;
+  }
+  try {
+    const parsed = JSON.parse(raw);
+    const savedWallet = (parsed.merchantWallet || "").trim();
+    const cleanedState = {
+      ...fallback,
+      ...parsed,
+      merchantWallet: (!savedWallet || savedWallet.includes("___")) ? DEFAULT_MERCHANT_WALLET : savedWallet,
+      user: {
+        ...fallback.user,
+        ...(parsed.user || {}),
+        id: PERMANENT_ACCOUNT_ID,
+        balance: Number(parsed.user?.balance ?? 0),
+        inventory: Array.isArray(parsed.user?.inventory) ? parsed.user.inventory : [],
+        usedPromos: Array.isArray(parsed.user?.usedPromos) ? parsed.user.usedPromos : []
+      },
+      nfts: Array.isArray(parsed.nfts) ? parsed.nfts : fallback.nfts,
+      cases: Array.isArray(parsed.cases) ? parsed.cases : fallback.cases,
+      promos: Array.isArray(parsed.promos) ? parsed.promos : [],
+      deposits: [],
+      openings: [],
+      withdrawals: Array.isArray(parsed.withdrawals) ? parsed.withdrawals : []
+    };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanedState)); } catch {}
+    return cleanedState;
+  } catch {
+    return fallback;
+  }
+}
+
+let state = loadState();
+let activePromoCode = "";
+let pendingDeposit = null;
+let pendingWithdraw = null;
+
+function saveState() {
+  state.user.id = PERMANENT_ACCOUNT_ID;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+function img(src, alt = "") {
+  return `<img src="${escapeHTML(src)}" alt="${escapeHTML(alt)}" onerror="this.style.display='none'">`;
+}
+
+function getGiftSellPrice(gift) {
+  if (typeof gift.price === "number" && !isNaN(gift.price) && gift.price > 0) {
+    return Number(gift.price);
+  }
+  const catalogItem = state.nfts.find(n => Number(n.id) === Number(gift.nftId));
+  if (catalogItem && typeof catalogItem.price === "number" && !isNaN(catalogItem.price) && catalogItem.price > 0) {
+    return Number(catalogItem.price);
+  }
+  const rarity = String(gift.rarity || "").toLowerCase();
+  if (rarity.includes("leg")) return 25;
+  if (rarity.includes("rare")) return 5;
+  return 1.5;
+}
+
+function sellGift(inventoryId) {
+  const idx = state.user.inventory.findIndex(x => x.inventoryId === inventoryId);
+  if (idx === -1) return;
+  const gift = state.user.inventory[idx];
+  const sellPrice = getGiftSellPrice(gift);
+  if (!confirm(`Продать подарок «${gift.name}» за ${sellPrice.toFixed(3)} TON?`)) return;
+
+  state.user.inventory.splice(idx, 1);
+  state.user.balance = Number((Number(state.user.balance || 0) + sellPrice).toFixed(4));
+  saveState();
+  renderAll();
+  showInventory();
+  alert(`Подарок «${gift.name}» продан! На баланс зачислено ${sellPrice.toFixed(3)} TON.`);
+}
+
+function getPromoForCase(caseId) {
+  if (!activePromoCode) return null;
+  const promo = state.promos.find(p => p.code.toUpperCase() === activePromoCode.toUpperCase());
+  if (!promo || Number(promo.caseId) !== Number(caseId)) return null;
+  if (promo.maxUses > 0 && promo.usedCount >= promo.maxUses) return null;
+  if (state.user.usedPromos.includes(promo.code.toUpperCase())) return null;
+  return promo;
+}
+
+function getEffectiveCasePrice(c) {
+  const basePrice = Number(c.price);
+  const promo = getPromoForCase(c.id);
+  if (!promo) return { price: basePrice, promo: null };
+  if (promo.mode === "free") {
+    return { price: 0, promo };
+  }
+  const discount = Math.min(99, Math.max(1, Number(promo.discountPercent) || 0));
+  const discounted = Number((basePrice * (1 - discount / 100)).toFixed(4));
+  return { price: Math.max(0, discounted), promo };
+}
+
+function validateAndGetPromo(rawCode) {
+  const code = String(rawCode || "").trim().toUpperCase();
+  if (!code) return { error: "Введите промокод" };
+  const promo = state.promos.find(p => p.code.toUpperCase() === code);
+  if (!promo) return { error: "Такого промокода не существует" };
+  const targetCase = state.cases.find(c => Number(c.id) === Number(promo.caseId));
+  if (!targetCase) return { error: "Кейс, к которому привязан промокод, был удалён" };
+  if (promo.maxUses > 0 && promo.usedCount >= promo.maxUses) {
+    return { error: "Лимит активаций этого промокода исчерпан" };
+  }
+  if (state.user.usedPromos.includes(code)) {
+    return { error: "Вы уже использовали этот промокод" };
+  }
+  return { promo, targetCase };
+}
+
+function applyPromoCode() {
+  const res = validateAndGetPromo($("promoInput").value);
+  if (res.error) {
+    activePromoCode = "";
+    $("clearPromoBtn").classList.add("hidden");
+    $("promoStatus").innerHTML = `<span style="color:#f87171;">${escapeHTML(res.error)}</span>`;
+    renderCases();
+    return;
+  }
+
+  activePromoCode = res.promo.code.toUpperCase();
+  $("promoInput").value = activePromoCode;
+  $("clearPromoBtn").classList.remove("hidden");
+  const benefitText = res.promo.mode === "free"
+    ? "БЕСПЛАТНОЕ открытие"
+    : `скидка ${res.promo.discountPercent}%`;
+  $("promoStatus").innerHTML = `<span style="color:var(--lime);">Промокод <b>${escapeHTML(activePromoCode)}</b> применён к кейсу «<b>${escapeHTML(res.targetCase.name)}</b>» (${benefitText})!</span>`;
+  renderCases();
+}
+
+function clearPromoCode() {
+  activePromoCode = "";
+  $("promoInput").value = "";
+  $("clearPromoBtn").classList.add("hidden");
+  $("promoStatus").innerHTML = "Промокод сброшен. Введите промокод для активации на нужном кейсе.";
+  renderCases();
+}
+
+function renderAll() {
+  $("username").textContent = state.isAdmin ? "АДМИНИСТРАТОР" : state.user.login;
+  $("balance").textContent = Number(state.user.balance).toFixed(3) + " TON";
+  $("invCount").textContent = state.user.inventory.length;
+  $("logoutBtn").classList.toggle("hidden", !state.isAdmin);
+
+  if (activePromoCode) {
+    const check = validateAndGetPromo(activePromoCode);
+    if (check.error) {
+      activePromoCode = "";
+      $("clearPromoBtn").classList.add("hidden");
+      $("promoStatus").innerHTML = `<span style="color:#f87171;">${escapeHTML(check.error)}</span>`;
+    }
+  }
+
+  renderCases();
+  renderInventory();
+  renderUserDeposits();
+  renderHistory();
+
+  if (state.isAdmin) {
+    $("admin").classList.remove("hidden");
+    renderAdmin();
+  } else {
+    $("admin").classList.add("hidden");
+  }
+}
+
+$("username").addEventListener("click", () => {
+  if (state.isAdmin) return;
+  const newLogin = prompt("Введите ваш постоянный никнейм:", state.user.login);
+  if (!newLogin) return;
+  const clean = newLogin.trim().slice(0, 24);
+  if (!clean) return;
+  state.user.login = clean;
+  saveState();
+  renderAll();
+});
+
+let logoClickCount = 0;
+let logoClickTimer = null;
+
+$("siteLogo").addEventListener("click", () => {
+  logoClickCount++;
+  clearTimeout(logoClickTimer);
+  logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1500);
+  if (logoClickCount >= 5) {
+    logoClickCount = 0;
+    clearTimeout(logoClickTimer);
+    adminLogin();
+  }
+});
+
+function openDepositModal() {
+  const memo = "dep_" + state.user.id + "_" + Date.now().toString(36);
+  pendingDeposit = { amount: 5, memo };
+  $("depositAmount").value = "5";
+  $("displayMerchantWallet").textContent = state.merchantWallet;
+  $("displayDepositMemo").textContent = memo;
+  $("depositStep1").classList.remove("hidden");
+  $("depositStep2").classList.add("hidden");
+  $("depositModal").classList.remove("hidden");
+}
+
+function closeDepositModal() {
+  $("depositModal").classList.add("hidden");
+}
+
+function setDepositAmount(val) {
+  $("depositAmount").value = val;
+}
+
+function payWithTon() {
+  const amount = parseFloat($("depositAmount").value);
+  if (!amount || amount <= 0) return alert("Введите корректную сумму в TON");
+  const wallet = (state.merchantWallet || DEFAULT_MERCHANT_WALLET).trim();
+  pendingDeposit.amount = amount;
+  const nanoTons = Math.round(amount * 1e9);
+  const text = encodeURIComponent(pendingDeposit.memo);
+  const tonDeepLink = `ton://transfer/${encodeURIComponent(wallet)}?amount=${nanoTons}&text=${text}`;
+  $("depositStep1").classList.add("hidden");
+  $("depositStep2").classList.remove("hidden");
+  window.location.href = tonDeepLink;
+}
+
+function submitTonDepositRequest() {
+  if (!pendingDeposit || !pendingDeposit.amount) return;
+  state.deposits.unshift({
+    id: "req_" + Date.now(),
+    userId: state.user.id,
+    login: state.user.login,
+    amount: Number(pendingDeposit.amount),
+    memo: pendingDeposit.memo,
+    status: "pending",
+    createdAt: new Date().toISOString()
+  });
+  saveState();
+  renderAll();
+  closeDepositModal();
+  alert(`Заявка на пополнение ${pendingDeposit.amount} TON отправлена! Ожидайте подтверждения администратора.`);
+}
+
+function renderUserDeposits() {
+  const myDeposits = state.deposits.filter(d => d.userId === state.user.id);
+  if (!myDeposits.length) {
+    $("userDepositsPanel").classList.add("hidden");
+    return;
+  }
+  $("userDepositsPanel").classList.remove("hidden");
+  $("userdeposits").innerHTML = myDeposits.slice(0, 10).map(d => {
+    const statusMap = {
+      pending: `<span class="badge-pending">Ожидает проверки</span>`,
+      approved: `<span class="badge-approved">Зачислено</span>`,
+      rejected: `<span class="badge-rejected">Отклонено</span>`
+    };
+    return `
+      <div class="history-row">
+        <span><b>+${d.amount} TON</b> <small>(Memo: ${escapeHTML(d.memo)})</small></span>
+        <span>${statusMap[d.status] || d.status}</span>
+        <small>${new Date(d.createdAt).toLocaleString()}</small>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderCases() {
+  $("cases").innerHTML = state.cases.length ? state.cases.map(c => {
+    const eff = getEffectiveCasePrice(c);
+    const hasPromo = Boolean(eff.promo);
+    const priceHtml = hasPromo
+      ? `<span class="old-price">${Number(c.price).toFixed(3)} TON</span> ${eff.price === 0 ? "БЕСПЛАТНО" : eff.price.toFixed(3) + " TON"}`
+      : `${Number(c.price).toFixed(3)} TON`;
+
+    return `
+      <article class="case-card">
+        <div class="case-image">${img(c.image, c.name)}</div>
+        <h3>${escapeHTML(c.name)}</h3>
+        ${hasPromo ? `<div class="promo-active-tag">Промокод: ${escapeHTML(eff.promo.code)}</div>` : ""}
+        <p>${priceHtml}</p>
+        <button onclick="openCase(${c.id})">${hasPromo && eff.price === 0 ? "ОТКРЫТЬ БЕСПЛАТНО" : "ОТКРЫТЬ КЕЙС"}</button>
+      </article>
+    `;
+  }).join("") : `<p class="empty">Кейсов пока нет. Администратор может создать их в админке.</p>`;
+}
+
+function pickWeightedNFT(items) {
+  const total = items.reduce((sum, item) => sum + Number(item.chance || 0), 0);
+  let rand = Math.random() * total;
+  for (const item of items) {
+    rand -= Number(item.chance || 0);
+    if (rand <= 0) return state.nfts.find(n => n.id === item.nftId);
+  }
+  return state.nfts.find(n => n.id === items[0]?.nftId);
+}
+
+function openCase(id) {
+  const c = state.cases.find(x => x.id === id);
+  if (!c) return;
+
+  const eff = getEffectiveCasePrice(c);
+  const finalPrice = eff.price;
+
+  if (finalPrice > 0 && state.user.balance < finalPrice) {
+    if (confirm(`Недостаточно средств (нужно ${finalPrice} TON). Пополнить баланс?`)) openDepositModal();
+    return;
+  }
+
+  const promptText = eff.promo
+    ? (finalPrice === 0
+      ? `Открыть «${c.name}» бесплатно по промокоду ${eff.promo.code}?`
+      : `Открыть «${c.name}» со скидкой по промокоду ${eff.promo.code} за ${finalPrice} TON?`)
+    : `Открыть «${c.name}» за ${c.price} TON?`;
+
+  if (!confirm(promptText)) return;
+
+  const wonNft = pickWeightedNFT(c.items);
+  if (!wonNft) return alert("В этом кейсе нет доступных NFT");
+
+  if (finalPrice > 0) {
+    state.user.balance = Number((state.user.balance - finalPrice).toFixed(4));
+  }
+
+  if (eff.promo) {
+    const promoObj = state.promos.find(p => p.code.toUpperCase() === eff.promo.code.toUpperCase());
+    if (promoObj) {
+      promoObj.usedCount = Number(promoObj.usedCount || 0) + 1;
+    }
+    if (!state.user.usedPromos.includes(eff.promo.code.toUpperCase())) {
+      state.user.usedPromos.push(eff.promo.code.toUpperCase());
+    }
+    activePromoCode = "";
+    $("promoInput").value = "";
+    $("clearPromoBtn").classList.add("hidden");
+    $("promoStatus").innerHTML = "Промокод использован. Введите следующий промокод при необходимости.";
+  }
+
+  state.user.inventory.unshift({
+    inventoryId: "inv_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    nftId: wonNft.id,
+    name: wonNft.name,
+    rarity: wonNft.rarity,
+    price: Number(wonNft.price) || 1.5,
+    image: wonNft.image
+  });
+  state.openings.unshift({
+    caseName: c.name + (eff.promo ? ` [промокод ${eff.promo.code}]` : ""),
+    nftName: wonNft.name,
+    createdAt: new Date().toISOString()
+  });
+  saveState();
+  renderAll();
+
+  $("wincontent").innerHTML = `
+    <div class="win-image">${img(wonNft.image, wonNft.name)}</div>
+    <h2>${escapeHTML(wonNft.name)}</h2>
+    <p>${escapeHTML(wonNft.rarity)}</p>
+  `;
+  $("opening").classList.remove("hidden");
+}
+
+function closeWin() { $("opening").classList.add("hidden"); }
+
+function renderInventory() {
+  $("inventoryitems").innerHTML = state.user.inventory.length ? state.user.inventory.map(n => {
+    const sellPrice = getGiftSellPrice(n);
+    return `
+      <div class="nft-card">
+        ${img(n.image, n.name)}
+        <b>${escapeHTML(n.name)}</b>
+        <small>${escapeHTML(n.rarity)}</small>
+        <button class="sell-btn" onclick="sellGift('${n.inventoryId}')">Продать за ${sellPrice.toFixed(2)} TON</button>
+        <button class="withdraw-btn" onclick="requestWithdraw('${n.inventoryId}')">Вывести в профиль</button>
+      </div>
+    `;
+  }).join("") : "<p>Инвентарь пуст</p>";
+}
+
+function requestWithdraw(inventoryId) {
+  const item = state.user.inventory.find(x => x.inventoryId === inventoryId);
+  if (!item) return;
+
+  const memo = "fee_" + state.user.id + "_" + Date.now().toString(36);
+  pendingWithdraw = {
+    inventoryId: item.inventoryId,
+    nftName: item.name,
+    nftImage: item.image,
+    fee: WITHDRAW_FEE_TON,
+    memo
+  };
+
+  $("withdrawNftPreview").innerHTML = `
+    ${img(item.image, item.name)}
+    <div>
+      <b>${escapeHTML(item.name)}</b>
+      <small style="display:block; margin-top:3px;">${escapeHTML(item.rarity)}</small>
+    </div>
+  `;
+  $("withdrawTgUsername").value = "";
+  $("displayWithdrawWallet").textContent = state.merchantWallet || DEFAULT_MERCHANT_WALLET;
+  $("displayWithdrawMemo").textContent = memo;
+  $("withdrawStep1").classList.remove("hidden");
+  $("withdrawStep2").classList.add("hidden");
+  $("withdrawModal").classList.remove("hidden");
+}
+
+function closeWithdrawModal() {
+  $("withdrawModal").classList.add("hidden");
+  pendingWithdraw = null;
+}
+
+function payWithdrawFee() {
+  if (!pendingWithdraw) return;
+  const tgUsername = $("withdrawTgUsername").value.trim();
+  if (!tgUsername) {
+    $("withdrawTgUsername").focus();
+    return alert("Сначала укажите ваш Telegram Username (например, @username)");
+  }
+
+  const wallet = (state.merchantWallet || DEFAULT_MERCHANT_WALLET).trim();
+  const nanoTons = Math.round(WITHDRAW_FEE_TON * 1e9);
+  const text = encodeURIComponent(pendingWithdraw.memo);
+  const tonDeepLink = `ton://transfer/${encodeURIComponent(wallet)}?amount=${nanoTons}&text=${text}`;
+
+  $("withdrawStep1").classList.add("hidden");
+  $("withdrawStep2").classList.remove("hidden");
+  window.location.href = tonDeepLink;
+}
+
+function submitWithdrawRequest() {
+  if (!pendingWithdraw) return;
+  const tgUsername = $("withdrawTgUsername").value.trim();
+  if (!tgUsername) return alert("Укажите ваш Telegram Username");
+
+  const idx = state.user.inventory.findIndex(x => x.inventoryId === pendingWithdraw.inventoryId);
+  if (idx === -1) {
+    closeWithdrawModal();
+    return alert("Этот NFT уже не найден в инвентаре.");
+  }
+
+  const [item] = state.user.inventory.splice(idx, 1);
+  state.withdrawals.unshift({
+    id: "wd_" + Date.now(),
+    login: state.user.login,
+    telegramUsername: tgUsername,
+    nftName: item.name,
+    nftImage: item.image,
+    feeAmount: WITHDRAW_FEE_TON,
+    feeMemo: pendingWithdraw.memo,
+    status: "pending",
+    createdAt: new Date().toISOString()
+  });
+
+  saveState();
+  closeWithdrawModal();
+  renderAll();
+  showInventory();
+  alert("Заявка на вывод и оплата комиссии 0.25 TON отправлены на проверку! NFT будет отправлен после подтверждения.");
+}
+
+function showInventory() { $("inventory").classList.remove("hidden"); }
+function hideInventory() { $("inventory").classList.add("hidden"); }
+
+function renderHistory() {
+  $("history").innerHTML = state.openings.length ? state.openings.slice(0, 20).map(o => `
+    <div class="history-row">
+      <span>${escapeHTML(o.caseName)}</span>
+      <b>${escapeHTML(o.nftName)}</b>
+      <small>${new Date(o.createdAt).toLocaleString()}</small>
+    </div>
+  `).join("") : "<p>Открытий пока нет</p>";
+}
+
+function adminLogin() {
+  if (state.isAdmin) {
+    $("admin").classList.remove("hidden");
+    renderAdmin();
+    return;
+  }
+  const login = prompt("Логин администратора:");
+  if (login === null) return;
+  const password = prompt("Пароль администратора:");
+  if (password === null) return;
+  if (login === ADMIN_LOGIN && password === ADMIN_PASS) {
+    state.isAdmin = true;
+    saveState();
+    renderAll();
+  } else {
+    alert("Неверный логин или пароль");
+  }
+}
+
+function logoutAdmin() {
+  state.isAdmin = false;
+  saveState();
+  renderAll();
+}
+
+function backToGame() {
+  $("admin").classList.add("hidden");
+  $("game").classList.remove("hidden");
+}
+
+function saveMerchantWallet() {
+  const val = $("adminWalletInput").value.trim();
+  if (!val) return alert("Введите адрес TON-кошелька");
+  state.merchantWallet = val;
+  saveState();
+  alert("Кошелёк для приёма платежей сохранён!");
+}
+
+function togglePromoDiscountField() {
+  const mode = $("promoModeSelect").value;
+  $("promoDiscountInput").classList.toggle("hidden", mode !== "discount");
+}
+
+function createPromoCode() {
+  const code = $("promoCodeInput").value.trim().toUpperCase();
+  const caseId = Number($("promoCaseSelect").value);
+  const mode = $("promoModeSelect").value;
+  const discountPercent = Number($("promoDiscountInput").value);
+  const maxUses = Math.max(0, parseInt($("promoMaxUsesInput").value || "0", 10));
+
+  if (!code) return alert("Введите код промокода");
+  if (!caseId) return alert("Выберите кейс, к которому привязан промокод");
+  if (mode === "discount" && (!discountPercent || discountPercent < 1 || discountPercent > 99)) {
+    return alert("Укажите скидку от 1% до 99%");
+  }
+  if (state.promos.some(p => p.code.toUpperCase() === code)) {
+    return alert("Такой промокод уже существует");
+  }
+
+  state.promos.unshift({
+    id: "promo_" + Date.now(),
+    code,
+    caseId,
+    mode,
+    discountPercent: mode === "discount" ? discountPercent : 100,
+    maxUses,
+    usedCount: 0
+  });
+
+  saveState();
+  $("promoCodeInput").value = "";
+  $("promoDiscountInput").value = "";
+  $("promoMaxUsesInput").value = "0";
+  renderAll();
+  alert("Промокод создан и привязан к кейсу!");
+}
+
+function deletePromoCode(id) {
+  if (!confirm("Удалить промокод?")) return;
+  const deleted = state.promos.find(p => p.id === id);
+  state.promos = state.promos.filter(p => p.id !== id);
+  if (deleted && activePromoCode === deleted.code.toUpperCase()) {
+    activePromoCode = "";
+  }
+  saveState();
+  renderAll();
+}
+
+function processDepositRequest(id, action) {
+  const req = state.deposits.find(d => d.id === id);
+  if (!req || req.status !== "pending") return;
+  if (action === "approved") {
+    if (!confirm(`Подтвердить поступление ${req.amount} TON (Memo: ${req.memo}) и зачислить на баланс ${req.login}?`)) return;
+    req.status = "approved";
+    if (req.userId === state.user.id) {
+      state.user.balance = Number((state.user.balance + req.amount).toFixed(4));
+    }
+  } else if (action === "rejected") {
+    if (!confirm(`Отклонить заявку на ${req.amount} TON (деньги не пришли)?`)) return;
+    req.status = "rejected";
+  }
+  saveState();
+  renderAll();
+}
+
+function readImage(inputId) {
+  const file = $(inputId).files && $(inputId).files[0];
+  if (!file) throw new Error("Выбери изображение");
+  if (!file.type.startsWith("image/")) throw new Error("Можно загружать только изображения");
+  if (file.size > 4 * 1024 * 1024) throw new Error("Размер изображения не должен превышать 4 МБ");
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Не удалось прочитать изображение"));
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderAdmin() {
+  $("adminWalletInput").value = state.merchantWallet || "";
+
+  const prevSelectedCase = $("promoCaseSelect").value;
+  $("promoCaseSelect").innerHTML = `<option value="">Выберите кейс</option>` + state.cases.map(c =>
+    `<option value="${c.id}" ${String(c.id) === prevSelectedCase ? "selected" : ""}>${escapeHTML(c.name)} (${Number(c.price).toFixed(2)} TON)</option>`
+  ).join("");
+  togglePromoDiscountField();
+
+  $("promolist").innerHTML = state.promos.length ? state.promos.map(p => {
+    const c = state.cases.find(x => Number(x.id) === Number(p.caseId));
+    const caseTitle = c ? c.name : "Удалённый кейс";
+    const benefit = p.mode === "free" ? "Бесплатно" : `Скидка ${p.discountPercent}%`;
+    const limitText = p.maxUses > 0 ? `${p.usedCount}/${p.maxUses}` : `${p.usedCount}/∞`;
+    return `
+      <div class="admin-row">
+        <div>
+          <b>${escapeHTML(p.code)}</b> → кейс «<b>${escapeHTML(caseTitle)}</b>»
+          <small style="display:block; margin-top:3px;">${benefit} · Активаций: ${limitText}</small>
+        </div>
+        <button class="danger small" onclick="deletePromoCode('${p.id}')">Удалить</button>
+      </div>
+    `;
+  }).join("") : "<p>Промокодов пока нет</p>";
+
+  $("admindeposits").innerHTML = state.deposits.length ? state.deposits.map(d => {
+    const statusLabels = {
+      pending: `<span class="badge-pending">Ожидает проверки</span>`,
+      approved: `<span class="badge-approved">Подтверждено (зачислено)</span>`,
+      rejected: `<span class="badge-rejected">Отклонено</span>`
+    };
+    return `
+      <div class="withdrawal-row">
+        <div class="withdrawal-info">
+          <div>
+            <b>+${d.amount} TON</b> от <b>${escapeHTML(d.login)}</b>
+            <small>Комментарий (Memo): <b>${escapeHTML(d.memo)}</b></small>
+            <small>Создана: ${new Date(d.createdAt).toLocaleString()}</small>
+            <small>Статус: ${statusLabels[d.status] || d.status}</small>
+          </div>
+        </div>
+        ${d.status === "pending" ? `
+          <div class="withdrawal-actions">
+            <button class="small" onclick="processDepositRequest('${d.id}', 'approved')">Подтвердить</button>
+            <button class="danger small" onclick="processDepositRequest('${d.id}', 'rejected')">Не пришли</button>
+          </div>` : ""}
+      </div>
+    `;
+  }).join("") : "<p>Заявок на пополнение пока нет</p>";
+
+  $("nftlist").innerHTML = state.nfts.map(n => `
+    <div class="admin-row">
+      <span>${escapeHTML(n.name)} · ${escapeHTML(n.rarity)} · ${Number(n.price || 0).toFixed(2)} TON</span>
+      <button class="danger small" onclick="deleteNFT(${n.id})">Удалить</button>
+    </div>
+  `).join("");
+
+  $("caselist").innerHTML = state.cases.map(c => `
+    <div class="admin-row">
+      <span>${escapeHTML(c.name)} · ${c.price} TON</span>
+      <button class="danger small" onclick="deleteCase(${c.id})">Удалить</button>
+    </div>
+  `).join("");
+
+  $("users").innerHTML = `
+    <div class="user-row">
+      <span>${escapeHTML(state.user.login)} <small>(ID: ${escapeHTML(state.user.id)}) · ${state.user.inventory.length} NFT</small></span>
+      <input id="bal-${state.user.id}" type="number" min="0" step="0.001" value="${state.user.balance}">
+      <button class="small" onclick="setBalance()">Сохранить</button>
+    </div>
+  `;
+
+  $("adminwithdrawals").innerHTML = state.withdrawals.length ? state.withdrawals.map(w => `
+    <div class="withdrawal-row">
+      <div class="withdrawal-info">
+        ${img(w.nftImage, w.nftName)}
+        <div>
+          <b>${escapeHTML(w.nftName)}</b>
+          <small>Пользователь: ${escapeHTML(w.login)}</small>
+          <small>Telegram: ${escapeHTML(w.telegramUsername)}</small>
+          <small>Комиссия: <b style="color:var(--lime);">${w.feeAmount || 0.25} TON</b> (Memo: <b>${escapeHTML(w.feeMemo || "—")}</b>)</small>
+          <small>Заявка: ${new Date(w.createdAt).toLocaleString()}</small>
+          <small>Статус: ${({pending:"Ожидает отправки", sent:"Отправлено", rejected:"Отклонено"})[w.status] || w.status}</small>
+        </div>
+      </div>
+      ${w.status === "pending" ? `
+        <div class="withdrawal-actions">
+          <button class="small" onclick="setWithdrawalStatus('${w.id}', 'sent')">Отправлено</button>
+          <button class="danger small" onclick="setWithdrawalStatus('${w.id}', 'rejected')">Отклонить</button>
+        </div>` : ""}
+    </div>
+  `).join("") : "<p>Заявок пока нет</p>";
+
+  $("adminhistory").innerHTML = state.openings.map(o => `
+    <div class="history-row">
+      <span>${escapeHTML(o.caseName)}</span>
+      <b>${escapeHTML(o.nftName)}</b>
+      <small>${new Date(o.createdAt).toLocaleString()}</small>
+    </div>
+  `).join("") || "Открытий пока нет";
+}
+
+async function createNFT() {
+  try {
+    const name = $("nftname").value.trim();
+    if (!name) throw new Error("Укажите название NFT");
+    const image = await readImage("nftimage");
+    state.nfts.push({
+      id: Date.now(),
+      name,
+      image,
+      rarity: $("nftrarity").value.trim() || "Common",
+      price: Number($("nftprice").value) || 1,
+      description: $("nftdesc").value.trim()
+    });
+    saveState();
+    $("nftname").value = "";
+    $("nftimage").value = "";
+    $("nftrarity").value = "";
+    $("nftprice").value = "";
+    $("nftdesc").value = "";
+    renderAll();
+    alert("NFT создан");
+  } catch (e) { alert(e.message); }
+}
+
+function deleteNFT(id) {
+  if (!confirm("Удалить NFT?")) return;
+  state.nfts = state.nfts.filter(n => n.id !== id);
+  saveState();
+  renderAll();
+}
+
+function addCaseItem(nftId = "", chance = "") {
+  const row = document.createElement("div");
+  row.className = "chance-row";
+  row.innerHTML = `
+    <select class="chance-nft">
+      <option value="">Выбери NFT</option>
+      ${state.nfts.map(n => `<option value="${n.id}" ${Number(nftId) === n.id ? "selected" : ""}>${escapeHTML(n.name)}</option>`).join("")}
+    </select>
+    <input class="chance-value" type="number" min="0.0001" max="100" step="0.01" placeholder="Шанс %" value="${chance}">
+    <button class="danger small" type="button" onclick="this.parentElement.remove()">×</button>
+  `;
+  $("caseitems").appendChild(row);
+}
+
+async function createCase() {
+  const items = [...document.querySelectorAll(".chance-row")].map(row => ({
+    nftId: Number(row.querySelector(".chance-nft").value),
+    chance: Number(row.querySelector(".chance-value").value)
+  })).filter(x => x.nftId && x.chance > 0);
+
+  try {
+    const name = $("casename").value.trim();
+    const price = Number($("caseprice").value);
+    if (!name) throw new Error("Укажите название кейса");
+    if (!price || price <= 0) throw new Error("Укажите цену открытия кейса");
+    if (!items.length) throw new Error("Добавьте хотя бы один NFT в кейс");
+
+    const image = await readImage("caseimage");
+    state.cases.push({ id: Date.now(), name, image, price, items });
+    saveState();
+    $("caseitems").innerHTML = "";
+    $("casename").value = "";
+    $("caseimage").value = "";
+    $("caseprice").value = "";
+    renderAll();
+    alert("Кейс сохранён!");
+  } catch (e) { alert(e.message); }
+}
+
+function deleteCase(id) {
+  if (!confirm("Удалить кейс?")) return;
+  state.cases = state.cases.filter(c => c.id !== id);
+  state.promos = state.promos.filter(p => Number(p.caseId) !== Number(id));
+  saveState();
+  renderAll();
+}
+
+function setBalance() {
+  const val = Number($(`bal-${state.user.id}`).value);
+  if (isNaN(val) || val < 0) return alert("Некорректный баланс");
+  state.user.balance = val;
+  saveState();
+  renderAll();
+  alert("Баланс обновлён");
+}
+
+function setWithdrawalStatus(id, status) {
+  const w = state.withdrawals.find(x => x.id === id);
+  if (!w) return;
+  w.status = status;
+  saveState();
+  renderAll();
+}
+
+renderAll();
+</script>
+</body>
+</html>
